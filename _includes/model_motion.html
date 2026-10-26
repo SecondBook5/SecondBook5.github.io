@@ -1,0 +1,107 @@
+<section class="model-motion" aria-labelledby="model-motion-heading">
+  <div class="shell">
+    <div class="model-motion-heading">
+      <div>
+        <p class="section-kicker">Model visualization</p>
+        <h2 id="model-motion-heading">Niche-conditioned regulatory transport</h2>
+        <p>How tissue context can enter a model of epithelial regulatory-state change.</p>
+      </div>
+      <button class="model-motion-toggle" type="button" aria-pressed="false" aria-controls="regulatory-motion-svg">Pause animation</button>
+    </div>
+    <div class="model-motion-stage">
+      <svg id="regulatory-motion-svg" viewBox="0 0 1120 460" role="img" aria-labelledby="motion-svg-title motion-svg-desc">
+        <title id="motion-svg-title">Animated conceptual model of niche-conditioned regulatory transport</title>
+        <desc id="motion-svg-desc">Schematic tissue neighborhood at left, curved regulatory-state flow field in the center, and a small interpretable network at right. Animated particles travel along hypothetical model paths. This is not a measured cell trajectory.</desc>
+        <defs>
+          <linearGradient id="motion-background" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0%" stop-color="#101c2b"/><stop offset="52%" stop-color="#162b35"/><stop offset="100%" stop-color="#111926"/>
+          </linearGradient>
+          <linearGradient id="motion-stream" x1="0" x2="1">
+            <stop offset="0%" stop-color="#6fa7cc"/><stop offset="52%" stop-color="#a7ceb0"/><stop offset="100%" stop-color="#d7b583"/>
+          </linearGradient>
+          <radialGradient id="motion-cell"><stop offset="0%" stop-color="#a1d9d7"/><stop offset="100%" stop-color="#477f91"/></radialGradient>
+          <pattern id="motion-grid" width="30" height="30" patternUnits="userSpaceOnUse">
+            <path d="M30 0H0V30" fill="none" stroke="#93b4ba" stroke-opacity=".12" stroke-width="1"/>
+          </pattern>
+          <filter id="motion-glow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <marker id="motion-arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 z" fill="#b7d9ce"/>
+          </marker>
+        </defs>
+        <rect width="1120" height="460" rx="16" fill="url(#motion-background)"/>
+        <rect width="1120" height="460" rx="16" fill="url(#motion-grid)"/>
+        <g opacity=".7">
+          <path d="M24 86H1090M24 380H1090" stroke="#a6c1ca" stroke-opacity=".14"/>
+          <path d="M270 48V404M864 48V404" stroke="#a6c1ca" stroke-dasharray="4 8" stroke-opacity=".24"/>
+        </g>
+        <g class="model-motion-tissue">
+          <text x="35" y="57" class="motion-label">TISSUE CONTEXT</text>
+          <path d="M43 162 C80 107 150 97 207 143 C257 183 254 274 196 319 C139 362 61 318 43 260Z" fill="#22404a" fill-opacity=".6" stroke="#6a9d9e" stroke-opacity=".44"/>
+          <path d="M83 165 L139 204 L194 159 M139 204 L195 251 M139 204 L94 286" stroke="#8ec7c3" stroke-opacity=".35" stroke-width="2" fill="none"/>
+          <g class="motion-cell motion-cell-one"><circle cx="83" cy="165" r="24" fill="url(#motion-cell)"/><circle cx="83" cy="165" r="8" fill="#c1e9d5"/></g>
+          <g class="motion-cell motion-cell-two"><circle cx="194" cy="159" r="18" fill="#cba37f"/><circle cx="194" cy="159" r="6" fill="#f3d7b7"/></g>
+          <g class="motion-cell motion-cell-three"><circle cx="139" cy="204" r="30" fill="#5e8da8"/><circle cx="139" cy="204" r="11" fill="#c3e3ed"/></g>
+          <g class="motion-cell motion-cell-four"><circle cx="195" cy="251" r="21" fill="#c29d80"/><circle cx="195" cy="251" r="7" fill="#f5dcc0"/></g>
+          <g class="motion-cell motion-cell-five"><circle cx="94" cy="286" r="23" fill="#759b8c"/><circle cx="94" cy="286" r="8" fill="#cbe7bf"/></g>
+          <text x="137" y="358" text-anchor="middle" class="motion-caption">Epithelial · immune · stromal</text>
+        </g>
+        <g>
+          <text x="303" y="57" class="motion-label">CONDITIONAL STATE FIELD</text>
+          <text x="563" y="408" text-anchor="middle" class="motion-formula">v(x, c) = v intrinsic(x) + v niche(x, c)</text>
+          <path d="M305 344 C375 235 460 313 520 211 S670 118 831 86" stroke="#6d8da3" stroke-opacity=".40" stroke-width="1.4" fill="none"/>
+          <path d="M305 310 C395 215 462 270 525 183 S680 129 829 151" stroke="#6d8da3" stroke-opacity=".33" stroke-width="1.4" fill="none"/>
+          <path d="M305 270 C399 178 473 231 539 165 S700 156 829 215" stroke="#6d8da3" stroke-opacity=".33" stroke-width="1.4" fill="none"/>
+          <path d="M305 231 C408 144 476 195 552 151 S706 211 829 271" stroke="#6d8da3" stroke-opacity=".3" stroke-width="1.4" fill="none"/>
+          <path d="M305 190 C421 126 503 155 574 157 S723 262 831 327" stroke="#6d8da3" stroke-opacity=".23" stroke-width="1.4" fill="none"/>
+          <g stroke="#9ab7b5" stroke-opacity=".42" stroke-width="1.3" fill="none" marker-end="url(#motion-arrow)">
+            <path d="M341 323l27 -32"/><path d="M408 271l28 -25"/><path d="M481 242l27 -32"/>
+            <path d="M573 204l33 -17"/><path d="M662 183l34 -5"/><path d="M746 179l34 10"/>
+            <path d="M342 202l31 -23"/><path d="M443 166l29 -13"/><path d="M569 158l29 2"/>
+          </g>
+          <path id="motion-path-a" d="M295 298 C399 189 466 270 533 184 S705 138 831 185" stroke="url(#motion-stream)" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".92"/>
+          <path id="motion-path-b" d="M295 223 C391 148 476 182 547 153 S706 233 831 300" stroke="#d5b38e" stroke-width="2.3" fill="none" stroke-dasharray="6 8" opacity=".83"/>
+          <g filter="url(#motion-glow)">
+            <circle r="5.8" fill="#d8f5d8"><animateMotion dur="7.2s" repeatCount="indefinite" path="M295 298 C399 189 466 270 533 184 S705 138 831 185"/></circle>
+            <circle r="4.6" fill="#f5d2a7"><animateMotion dur="8.6s" begin="-3.5s" repeatCount="indefinite" path="M295 223 C391 148 476 182 547 153 S706 233 831 300"/></circle>
+            <circle r="3.7" fill="#c9e9ee"><animateMotion dur="7.2s" begin="-4s" repeatCount="indefinite" path="M295 298 C399 189 466 270 533 184 S705 138 831 185"/></circle>
+          </g>
+          <text x="373" y="360" class="motion-caption">Model-implied flow, not observed trajectories</text>
+        </g>
+        <g>
+          <text x="889" y="57" class="motion-label">INTERPRETABLE OUTPUT</text>
+          <path d="M949 154 L1020 119 L1060 190 L996 265 L920 240 Z M949 154L996 265 M1020 119L996 265" fill="none" stroke="#a9ced3" stroke-opacity=".45" stroke-width="2"/>
+          <g class="motion-reg-node"><circle cx="949" cy="154" r="13" fill="#7dabc2"/><text x="949" y="184" text-anchor="middle" class="motion-node-label">TF</text></g>
+          <g class="motion-reg-node"><circle cx="1020" cy="119" r="16" fill="#d6b189"/><text x="1020" y="89" text-anchor="middle" class="motion-node-label">Signal</text></g>
+          <g class="motion-reg-node"><circle cx="1060" cy="190" r="13" fill="#9abf9d"/></g>
+          <g class="motion-reg-node"><circle cx="996" cy="265" r="21" fill="#85b5a5"/><text x="996" y="306" text-anchor="middle" class="motion-node-label">Regulatory state</text></g>
+          <g class="motion-reg-node"><circle cx="920" cy="240" r="12" fill="#b7b2ce"/></g>
+          <text x="993" y="358" text-anchor="middle" class="motion-caption">Candidate regulatory programs</text>
+        </g>
+      </svg>
+      <p class="model-motion-disclaimer">Conceptual StageBridge visualization. Paths illustrate an inferred model field, not longitudinally observed cellular trajectories.</p>
+    </div>
+    <a class="text-link" href="{{ '/research/stagebridge/' | relative_url }}">Explore StageBridge →</a>
+  </div>
+</section>
+<script>
+(function () {
+  const section = document.querySelector('.model-motion');
+  if (!section) return;
+  const svg = section.querySelector('svg');
+  const toggle = section.querySelector('.model-motion-toggle');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function setPaused(paused) {
+    section.classList.toggle('is-paused', paused);
+    if (paused) svg.pauseAnimations(); else svg.unpauseAnimations();
+    toggle.textContent = paused ? 'Play animation' : 'Pause animation';
+    toggle.setAttribute('aria-pressed', String(paused));
+  }
+  setPaused(reducedMotion.matches);
+  toggle.addEventListener('click', function () {
+    setPaused(!section.classList.contains('is-paused'));
+  });
+  reducedMotion.addEventListener('change', function (event) {
+    setPaused(event.matches);
+  });
+}());
+</script>

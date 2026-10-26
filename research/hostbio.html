@@ -56,8 +56,8 @@ og_image: /assets/images/research/hostbio-compmrf-posterior-map.png
       <h2>Transfer the inference structure, not the measurement model.</h2>
     </aside>
     <div class="story-copy">
-      <p>The original insight came from recognizing a structural analogy with deconvolution problems in spatial transcriptomics: a measured unit can contain mixtures of underlying biological components. The analogy is useful, but the physics are different. CT requires a model of partial-volume mixing, acquisition variability, contrast, and spatial dependence rather than a transcript-count model.</p>
-      <p>Comp-MRF therefore estimates tissue-composition posteriors using scan-adaptive mixture modeling, spatial regularization, nuisance-component handling, and within-scan reference tissues. The output remains interpretable at the level of biological composition rather than becoming an opaque image embedding.</p>
+      <p>The original insight came from recognizing a structural analogy with deconvolution problems in spatial transcriptomics: a measured unit can contain mixtures of underlying biological components. The analogy is useful, but the physics are different. CT requires a model of partial-volume mixing, acquisition variability, and contrast effects rather than a transcript-count model.</p>
+      <p>Comp-MRF therefore estimates tissue-composition posteriors using scan-adaptive mixture modeling, nuisance-component handling, and within-scan reference tissues. Spatial regularization is an extension under development, not a component of the deployed formulation. The output remains interpretable at the level of biological composition rather than becoming an opaque image embedding.</p>
     </div>
   </div>
 </section>
@@ -70,7 +70,7 @@ og_image: /assets/images/research/hostbio-compmrf-posterior-map.png
     </aside>
     <div class="story-copy">
       <p>I validate HostBio-derived thymic phenotypes against measurements that do not come from CT. Across 1,078 patients in four independent NSCLC cohorts, including randomized RTOG-0617, the analyses integrate immune profiling, targeted tumor and cfDNA sequencing, treatment exposure, toxicity, response, and survival.</p>
-      <p>These studies identify treatment-context-dependent associations with outcome and toxicity, and link lower thymic reserve to persistent suppressive or exhaustion-associated peripheral immune programs and impaired treatment-emergent CD8+ proliferation. The point is not that CT substitutes for immunology. It is that imaging can provide a scalable host phenotype whose biological meaning can be tested directly.</p>
+      <p>Published and preprint studies evaluate treatment-context-dependent associations with clinical outcomes and toxicity. Additional immune and treatment-response analyses are ongoing. The point is not that CT substitutes for immunology. It is that imaging can provide a scalable host phenotype whose biological meaning can be tested directly.</p>
       <div class="evidence-callout">
         <span><small>Independent cohorts</small><strong>4</strong></span>
         <span><small>Patients</small><strong>1,078</strong></span>

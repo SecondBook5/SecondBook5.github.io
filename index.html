@@ -12,14 +12,15 @@ og_image: /assets/images/research/stagebridge-spatial-progression.png
       <h1>AJ Book</h1>
       <p class="hero-role">Research Assistant, Memorial Sloan Kettering Cancer Center</p>
       <p class="hero-subtitle">
-        I study how inflammatory, age-associated, and treatment history shape immune and tissue states.
-        My work combines quantitative imaging, single-cell and spatial genomics, and interpretable modeling to recover biological state from sparse human data.
+        I study how tissue environments, inflammatory history, and treatment shape cellular states in cancer and chronic disease. My research combines biological questions, mathematical modeling, and interpretable statistical machine learning across quantitative imaging and single-cell and spatial genomics.
       </p>
       <p class="hero-secondary">
-        At MSK, I develop imaging-derived host phenotypes and connect them to immune, genomic, treatment, and outcome data. My M.S. thesis at Johns Hopkins focused on regulatory progression from cross-sectional spatial and single-nucleus transcriptomics.
+        Research Assistant in the <a href="https://www.mskcc.org/research-areas/research-teams/advanced-computing-and-oncology-lab/members">Advanced Computing and Oncology Laboratory</a>, with collaborative research in the <a href="https://deasylab.info/team.html">Deasy Laboratory</a> at MSK.
       </p>
       <p class="hero-affiliation">M.S. Bioinformatics, Johns Hopkins University (2026) · B.A. Biochemistry, Yeshiva University (2023)</p>
+      <p class="hero-poster-link"><a class="text-link" href="{{ '/research/hostbio/' | relative_url }}">Here from the pTT poster? Explore HostBio →</a></p>
       <nav class="hero-links" aria-label="Research profile links">
+        <a class="button-link" href="{{ '/research/' | relative_url }}">Research</a>
         <a class="button-link" href="{{ '/cv/' | relative_url }}">CV</a>
         <a class="button-link" href="https://scholar.google.com/citations?user=yK6YIE4AAAAJ&hl=en">Google Scholar</a>
         <a class="button-link" href="https://github.com/SecondBook5">GitHub</a>
@@ -30,13 +31,15 @@ og_image: /assets/images/research/stagebridge-spatial-progression.png
   </div>
 </section>
 
+{% include model_motion.html %}
+
 <section class="section research-home-section">
   <div class="shell">
     <div class="section-head">
       <div>
         <p class="section-kicker">Current work</p>
         <h2>Selected research</h2>
-        <p class="section-intro">Selected projects that represent my work in quantitative imaging, regulatory genomics, and systems biology.</p>
+        <p class="section-intro">Quantitative imaging, regulatory modeling, and inflammatory tissue biology.</p>
       </div>
       <a class="text-link" href="{{ '/research/' | relative_url }}">Research overview →</a>
     </div>
@@ -49,7 +52,7 @@ og_image: /assets/images/research/stagebridge-spatial-progression.png
       <div class="feature-copy">
         <p class="feature-role">Method development · MSK</p>
         <h3>HostBio / Comp-MRF</h3>
-        <p>I conceived and engineered HostBio, an interpretable probabilistic framework for recovering host-tissue composition from routine CT. The framework is implemented for MSK clinical research and has been evaluated across 1,078 patients in four independent NSCLC cohorts, including randomized RTOG-0617, using immune, genomic, treatment, toxicity, response, and survival data.</p>
+        <p>I developed HostBio to estimate interpretable tissue composition from routine CT despite partial-volume mixing and acquisition variability. The framework is implemented for clinical research at MSK and has been evaluated in independent lung cancer cohorts.</p>
         <p class="evidence-line">1,078 patients · 4 NSCLC cohorts · randomized trial data</p>
         <a class="text-link" href="{{ '/research/hostbio/' | relative_url }}">Explore HostBio →</a>
       </div>
@@ -65,8 +68,8 @@ og_image: /assets/images/research/stagebridge-spatial-progression.png
       <div class="feature-copy">
         <p class="feature-role">M.S. thesis · Johns Hopkins</p>
         <h3>StageBridge</h3>
-        <p>I developed StageBridge to test what aspects of epithelial progression can be inferred from cross-sectional spatial and single-nucleus transcriptomics. A hidden recoverability failure led me to reformulate the model around conditional transport, improving transition recoverability from 0.27 to 0.84; external PanIN testing returned a calibrated null where the data did not support reliable transition structure.</p>
-        <p class="evidence-line">Recoverability 0.27 → 0.84 · donor-held-out testing · calibrated external null</p>
+        <p>StageBridge examines how immune and stromal tissue context relates to regulatory progression in premalignant lung epithelium. I developed and tested a niche-conditioned transport model, including an identifiability benchmark that rejected its initial formulation.</p>
+        <p class="evidence-line">Recoverability benchmarking · donor-held-out evaluation · external feasibility test</p>
         <a class="text-link" href="{{ '/research/stagebridge/' | relative_url }}">Explore StageBridge →</a>
       </div>
     </article>
@@ -81,8 +84,8 @@ og_image: /assets/images/research/stagebridge-spatial-progression.png
       <div class="feature-copy">
         <p class="feature-role">Published collaborative research · MSK</p>
         <h3>Secondary lymphedema</h3>
-        <p>My published work with the Mehrara laboratory includes a peer-reviewed study of keratinocyte and PAR2 biology in secondary lymphedema and a systems-level review of how omics approaches are reshaping the field.</p>
-        <p class="evidence-line">Clinical and Translational Medicine · Frontiers in Immunology · 2026</p>
+        <p>My collaborative work spans published keratinocyte/PAR2 biology and single-cell analysis of inflammatory mast-cell states, including a manuscript conditionally accepted at <em>JCI Insight</em> pending revision.</p>
+        <p class="evidence-line">Clinical and Translational Medicine · JCI Insight (conditional acceptance) · 2026</p>
         <a class="text-link" href="{{ '/research/lymphedema/' | relative_url }}">Explore published lymphedema work →</a>
       </div>
     </article>

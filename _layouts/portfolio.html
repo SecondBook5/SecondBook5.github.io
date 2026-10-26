@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="{{ '/assets/css/portfolio.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/portfolio-v2.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/portfolio-components.css' | relative_url }}">
+  {% if page.page_title == 'Home' %}<link rel="stylesheet" href="{{ '/assets/css/model_motion.css' | relative_url }}">{% endif %}
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -70,7 +71,8 @@
     <div class="shell footer-shell">
       <div>
         <strong>AJ Book</strong><br>
-        Research Assistant, Memorial Sloan Kettering Cancer Center
+        Research Assistant, Memorial Sloan Kettering Cancer Center<br>
+        <a href="https://www.mskcc.org/research-areas/research-teams/advanced-computing-and-oncology-lab/members">Advanced Computing and Oncology Lab</a> · <a href="https://deasylab.info/team.html">Deasy Lab</a>
       </div>
       <div class="footer-links">
         <a href="https://scholar.google.com/citations?user=yK6YIE4AAAAJ&hl=en">Google Scholar</a>
