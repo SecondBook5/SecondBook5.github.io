@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="{{ '/assets/css/portfolio.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/portfolio-v2.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/portfolio-components.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/portfolio-research.css' | relative_url }}">
   {% if page.page_title == 'Home' %}<link rel="stylesheet" href="{{ '/assets/css/model_motion.css' | relative_url }}">{% endif %}
   <script type="application/ld+json">
   {
@@ -56,6 +57,8 @@
       <a class="brand" href="{{ '/' | relative_url }}" aria-label="AJ Book home">AJ Book</a>
       <nav class="site-nav" aria-label="Primary navigation">
         <a href="{{ '/research/' | relative_url }}"{% if page.nav == 'research' %} class="active" aria-current="page"{% endif %}>Research</a>
+        <a href="{{ '/software/' | relative_url }}"{% if page.nav == 'software' %} class="active" aria-current="page"{% endif %}>Software</a>
+        <a href="{{ '/figures/' | relative_url }}"{% if page.nav == 'figures' %} class="active" aria-current="page"{% endif %}>Figures</a>
         <a href="{{ '/publications/' | relative_url }}"{% if page.nav == 'publications' %} class="active" aria-current="page"{% endif %}>Publications</a>
         <a href="{{ '/cv/' | relative_url }}"{% if page.nav == 'cv' %} class="active" aria-current="page"{% endif %}>CV</a>
         <a href="{{ '/about/' | relative_url }}"{% if page.nav == 'about' %} class="active" aria-current="page"{% endif %}>About</a>
