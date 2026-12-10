@@ -182,20 +182,27 @@ pre { overflow: auto; background: #142c33; color: #fffdf8; padding: 16px; font-s
 @media (max-width: 760px) { .study-row { grid-template-columns: 1fr; gap: 4px; } }
 .more-studies .text-link { white-space: normal; }
 
-/* Give the personal introduction a comfortable reading measure. */
-.personal-page { max-width: 1000px; padding-block: clamp(30px, 5vw, 70px); }
-.personal-intro { display: grid; grid-template-columns: minmax(100px, 155px) minmax(0, 61ch); gap: clamp(22px, 4vw, 54px); align-items: start; }
-.personal-intro img { display: block; width: 100%; height: auto; }
-.personal-page h1 { margin: 0; font: 550 clamp(2rem, 4vw, 3.3rem)/1.05 var(--editorial-sans); letter-spacing: -.05em; }
-.personal-page h2 { margin: 0 0 1rem; font-size: clamp(1.8rem, 3vw, 2.45rem); }
-.personal-page p { line-height: 1.65; }
-.personal-intro nav { display: flex; flex-wrap: wrap; gap: 1.25rem; }
-.personal-thesis, .personal-studies { border-top: 1px solid var(--line); margin-top: clamp(30px, 4vw, 52px); padding-top: 30px; }
-.personal-thesis { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(22px, 4vw, 60px); align-items: start; }
-.personal-studies p { max-width: 68ch; }
-.personal-studies h3 { margin: 1.5rem 0 .3rem; font-size: 1.35rem; }
-.personal-thesis .thesis-film figcaption { padding-inline: 0; background: var(--bg); }
-@media (max-width: 700px) {
-  .personal-intro, .personal-thesis { grid-template-columns: minmax(0, 1fr); }
-  .personal-intro img { width: 104px; }
+/* Size the profile separately from the research entries so figures sit beside their findings. */
+.research-index { display: grid; grid-template-columns: minmax(190px, .75fr) minmax(0, 2.45fr); gap: clamp(34px, 6vw, 96px); padding-block: clamp(38px, 5vw, 76px); }
+.index-identity h1 { font: normal clamp(2.35rem, 4vw, 3.7rem)/1.02 var(--editorial-serif); margin: 0 0 1.1rem; }
+.index-identity p { max-width: 29ch; line-height: 1.55; }
+.index-role, .index-credit, .index-work figcaption { color: var(--muted); }
+.index-identity nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+.index-work h2 { font: 600 1.05rem var(--editorial-sans); letter-spacing: 0; margin: 0; padding-bottom: .75rem; border-bottom: 2px solid var(--ink); }
+.index-work article { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: clamp(18px, 2.6vw, 40px); padding-block: 26px; border-bottom: 1px solid var(--line); }
+.index-work h3 { margin: .35rem 0 .7rem; font-size: clamp(1.65rem, 2.15vw, 2.15rem); }
+.index-work h3 a { color: var(--ink); text-decoration: none; }
+.index-work h3 a:hover { text-decoration: underline; }
+.index-credit { margin: 0; font-size: .85rem; }
+.index-work article p:not(.index-credit) { line-height: 1.6; margin: 0 0 .8rem; }
+.index-work figure { margin: 0; min-width: 0; }
+.index-work figure :is(img, video) { display: block; width: 100%; height: auto; max-height: 210px; object-fit: contain; background: white; }
+.index-work figcaption { margin-top: .55rem; font: normal .82rem/1.4 var(--editorial-sans); }
+@media (max-width: 1050px) {
+  .research-index { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .index-identity p { max-width: 55ch; }
+}
+@media (max-width: 620px) {
+  .index-work article { grid-template-columns: minmax(0, 1fr); }
+  .index-work figure { max-width: 28rem; }
 }
