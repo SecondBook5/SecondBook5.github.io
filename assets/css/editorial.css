@@ -168,3 +168,16 @@ pre { overflow: auto; background: #142c33; color: #fffdf8; padding: 16px; font-s
 /* Keep long commands scrollable inside their column on narrow screens. */
 .editorial-split > *, .demo-layout > * { min-width: 0; }
 .pillar-figure { margin-top: 14px; }
+
+.thesis-film { margin: 0; min-width: 0; background: white; border-block: 1px solid var(--line); }
+.thesis-film video { display: block; width: 100%; max-height: 390px; background: white; object-fit: contain; }
+.thesis-film figcaption { padding: 14px 20px; font-size: .88rem; color: var(--ink); }
+.thesis-film figcaption p { margin: 4px 0; }
+.thesis-film figcaption strong { font: 400 1.35rem/1.2 var(--editorial-serif); }
+.more-studies { margin-block: -12px 30px; }
+.study-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.5fr); gap: 32px; padding-block: 24px; border-top: 1px solid var(--line); }
+.study-row h3, .study-row p:first-child { margin-top: 0; }
+.companion-source { margin-block: 20px; padding-block: 14px; border-block: 1px solid var(--line); }
+.companion-source summary { cursor: pointer; font-weight: 650; }
+@media (max-width: 760px) { .study-row { grid-template-columns: 1fr; gap: 4px; } }
+.more-studies .text-link { white-space: normal; }

@@ -1,0 +1,14 @@
+{% assign film = site.data.thesis_films[include.id] %}
+{% assign stem = '/assets/media/' | append: film.file %}
+<figure class="thesis-film">
+  <video controls playsinline preload="none" aria-label="{{ film.title | escape }}" aria-describedby="{{ include.id }}-caption" poster="{{ stem | append: '.webp' | relative_url }}">
+    <source src="{{ stem | append: '.mp4' | relative_url }}" type="video/mp4">
+    <a href="{{ stem | append: '.mp4' | relative_url }}">Download the animation</a>
+  </video>
+  <figcaption id="{{ include.id }}-caption">
+    <p class="section-kicker">StageBridge · Fitted model output</p>
+    <strong>{{ film.title }}</strong>
+    <p>{{ film.caption }}</p>
+    <a href="{{ film.source }}">Original thesis animation →</a>
+  </figcaption>
+</figure>

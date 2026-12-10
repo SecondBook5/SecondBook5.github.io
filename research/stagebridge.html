@@ -14,19 +14,14 @@ og_image: /assets/images/atlas/spatial.webp
       <p class="eyebrow">Spatial genomics · Regulatory dynamics</p>
       <h1>StageBridge</h1>
       <p class="project-lede">In premalignant lung epithelium, context-associated regulatory changes were reproducible across held-out patients, with evidence strongest at the specimen scale.</p>
-      <p class="stagebridge-hero-text">Developed for my Johns Hopkins M.S. thesis, StageBridge integrates spatial and single-nucleus transcriptomics with interpretable regulatory modeling to test what niche-associated progression can be inferred from cross-sectional human tissue.</p>
+      <p class="stagebridge-hero-text">I developed StageBridge for my Johns Hopkins M.S. thesis. Its regulatory transport model, CRRT-UDE, uses spatial and single-nucleus transcriptomics to estimate how epithelial regulatory change depends on tissue context.</p>
       <div class="stagebridge-hero-meta">
         <span>Spatial + snRNA-seq</span>
         <span>TF activity + GRNs</span>
         <span>Conditional transport</span>
       </div>
     </div>
-    <figure class="stagebridge-hero-art">
-      <a class="stagebridge-image-link" href="{{ '/assets/images/atlas/landscape.webp' | relative_url }}" data-expand-image data-image-title="Regulatory quasi-potential landscape" aria-label="Enlarge the regulatory quasi-potential landscape">
-        <img src="{{ '/assets/images/atlas/landscape-preview.webp' | relative_url }}" alt="StageBridge regulatory landscape over AAH and AIS epithelial states with inferred model-supported trajectories">
-      </a>
-      <figcaption>Regulatory-field geometry over observed AAH/AIS epithelial states. This visualizes model-supported conditional structure, not a reconstructed patient trajectory. <a href="https://github.com/SecondBook5/masters_thesis/blob/main/figures/fig_waddington_landscape.png">Source →</a></figcaption>
-    </figure>
+    {% include thesis-film.html id="phase" %}
   </div>
 </header>
 

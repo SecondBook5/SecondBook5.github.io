@@ -35,11 +35,12 @@
     tifzoret init my-study --input counts
     tifzoret validate my-study/project.yaml
     tifzoret dry-run my-study/project.yaml
-- id: crrt-ude
-  name: CRRT-UDE
+- id: stagebridge
+  alias: crrt-ude
+  name: StageBridge
   domain: Mathematical biology
-  release: Public research implementation · ude-core branch
-  intro: A structured universal differential equation for context-residual regulatory transport across pathological stages.
+  release: Thesis project · CRRT-UDE implementation
+  intro: I developed StageBridge to study epithelial progression across pathological stages. Its CRRT-UDE model estimates a context-associated displacement in regulatory activity. The two public repositories document complementary parts of this thesis project.
   flow: ["Regulatory state + niche", "Within-stratum coupling", "Self + context fields", "Endpoint residual"]
   figure: crrt
   repo: https://github.com/SecondBook5/CRRT-UDE
@@ -51,22 +52,15 @@
     # From the ude-core checkout
     python -m pip install -e '.[dev]' torch
     python -m pytest tests/test_identifiability_benchmark.py
-- id: stagebridge
-  name: StageBridge
-  domain: Spatial genomics
-  release: Public development branch · v1.1-dev
-  intro: Niche-aware representations and transition prediction from spatial and single-nucleus data. The separate StageBridge package exposes neighborhood construction, baselines and ablation controls.
-  flow: ["Reference atlases + spatial data", "Encode neighborhoods", "Model transitions", "Compare donor folds"]
-  figure: stagebridge
-  repo: https://github.com/SecondBook5/StageBridge
-  docs: https://github.com/SecondBook5/StageBridge/blob/v1.1-dev/notebooks/01_quickstart.ipynb
-  evidence_url: https://github.com/SecondBook5/StageBridge#ablations
-  validation: The repository provides pooled MLP, DeepSets, Set Transformer and GraphSAGE comparators, plus ablations that remove niche context or distance decay. The quick start runs on synthetic data.
-  limits: Baselines and ablations interrogate representation and prediction. Validation of historical cell fates requires longitudinal evidence.
-  code: |
-    # From the v1.1-dev checkout
-    python -m pip install -e '.[dev]'
-    python run.py demo --epochs 5
+  companion:
+    name: StageBridge neighborhood models
+    repo: https://github.com/SecondBook5/StageBridge
+    docs: https://github.com/SecondBook5/StageBridge/blob/v1.1-dev/notebooks/01_quickstart.ipynb
+    description: The v1.1-dev branch contains neighborhood encoders, transition predictors and ablations for investigating spatial representations. Its synthetic demo exercises that implementation.
+    code: |
+      # From the StageBridge v1.1-dev checkout
+      python -m pip install -e '.[dev]'
+      python run.py demo --epochs 5
 - id: radget
   name: radget
   domain: Imaging data engineering

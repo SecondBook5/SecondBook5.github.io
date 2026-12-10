@@ -1,0 +1,10 @@
+trajectory:
+  file: trajectory_flow_AAH_AIS
+  title: Modeling the transition from AAH to AIS
+  caption: The moving points show fitted regulatory trajectories projected into two dimensions. The background provides a reference for the target stage. Time in the animation represents model progression between pathological stages.
+  source: https://github.com/SecondBook5/masters_thesis/blob/27b0c0d9a364287cb1b30c2bc600a63f9a945091/presentation/figure_library/animations/trajectory_flow_AAH_AIS.gif
+phase:
+  file: phase_plane_AAH_AIS
+  title: A phase portrait of preinvasive progression
+  caption: Red points follow the fitted field from AAH toward AIS in a two-dimensional projection. Gray points mark observed AIS states. The streamlines summarize local field direction. Cross-sectional sampling leaves the actual history of each cell unknown.
+  source: https://github.com/SecondBook5/masters_thesis/blob/27b0c0d9a364287cb1b30c2bc600a63f9a945091/presentation/figure_library/animations/phase_plane_AAH_AIS.gif

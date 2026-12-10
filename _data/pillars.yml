@@ -1,9 +1,9 @@
 - name: Mathematical biology
-  project: StageBridge / CRRT-UDE
+  project: StageBridge
   question: How does the local niche shape regulatory progression?
-  description: In my thesis, WNT and JAK–STAT had opposing context-associated residuals during preinvasive lung progression. Held-out analysis supported a specimen-scale signal.
+  description: In my CRRT-UDE model, WNT and JAK–STAT had opposing context-associated residuals during preinvasive lung progression. Held-out analysis supported a specimen-scale signal.
   path: /research/stagebridge/
-  figure: spatial
+  figure: programs
 - name: Systems immunology
   project: Secondary lymphedema
   question: How does inflammation persist after lymphatic injury?

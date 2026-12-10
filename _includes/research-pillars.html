@@ -7,8 +7,8 @@
       <p class="section-kicker">{{ pillar.name }}</p>
       <h3><a href="{{ pillar.path | relative_url }}">{{ pillar.project }} <span aria-hidden="true">→</span></a></h3>
       <p class="pillar-question">{{ pillar.question }}</p>
-      <a class="pillar-figure" href="{{ pillar.path | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ visual.preview | default: visual.image | relative_url }}" alt="" width="640" height="390" loading="lazy" decoding="async"></a>
       <p>{{ pillar.description }}</p>
+      <a class="pillar-figure" href="{{ pillar.path | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ visual.preview | default: visual.image | relative_url }}" alt="" width="640" height="390" loading="lazy" decoding="async"></a>
     </article>
     {% endfor %}
   </div>

@@ -14,6 +14,7 @@ description: Public computational biology software by AJ Book, with documented w
 </div></header>
 {% for package in site.data.software %}
 <section class="editorial-section shell software-section" id="{{ package.id }}">
+  {% if package.alias %}<span id="{{ package.alias }}"></span>{% endif %}
   <div class="section-head">
     <div><p class="section-kicker">{{ package.domain }}</p><h2>{{ package.name }}</h2><p class="release-line">{% if package.release_url %}<a href="{{ package.release_url }}">{{ package.release }}</a>{% else %}{{ package.release }}{% endif %}</p></div>
     <div class="plate-links"><a href="{{ package.repo }}">Source →</a><a href="{{ package.docs }}">Documentation →</a></div>
@@ -30,6 +31,12 @@ description: Public computational biology software by AJ Book, with documented w
     </div>
     <div><h3>Quick start</h3><pre><code>{{ package.code | escape }}</code></pre></div>
   </div>
+  {% if package.companion %}
+  <details class="companion-source"><summary>{{ package.companion.name }} · companion repository</summary>
+    <p>{{ package.companion.description }}</p><pre><code>{{ package.companion.code | escape }}</code></pre>
+    <a href="{{ package.companion.repo }}">Repository →</a> · <a href="{{ package.companion.docs }}">Example notebook →</a>
+  </details>
+  {% endif %}
   {% if package.figure %}{% include atlas-figure.html id=package.figure %}{% endif %}
 </section>
 {% endfor %}

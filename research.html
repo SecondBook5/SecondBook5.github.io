@@ -22,28 +22,20 @@ og_image: /assets/images/research/stagebridge-spatial-progression.png
   </dl>
   <p><a class="text-link" href="{{ '/lab/' | relative_url }}">Try the interactive methods lab →</a></p>
 </section>
-<section class="section cross-cutting-section">
-  <div class="shell">
-    <div class="section-head">
-      <div>
-        <p class="section-kicker">Additional work</p>
-        <h2>Methods and collaborations</h2>
-      </div>
-      <a class="text-link" href="{{ '/cv/' | relative_url }}">Full CV →</a>
-    </div>
-    <div class="cross-cutting-grid">
-      <article>
-        <h3>AI and deep learning for thoracic imaging</h3>
-        <p>Training and deployment support for nnU-Net v2 thymus segmentation and evaluation of pretrained lung-cancer risk predictions.</p>
-      </article>
-      <article>
-        <h3>Longitudinal imaging and dynamic prediction</h3>
-        <p>Serial cone-beam CT, radiomics, tumor geometry, longitudinal-survival modeling, and dynamic prediction, including the MSK clinical-imaging arm of a collaborative mechanistic-modeling study of radiation-induced tumor migration and treatment scheduling.</p>
-      </article>
-      <article>
-        <h3>Cancer genomics and reusable infrastructure</h3>
-        <p>Reproducible workflows for multimodal analysis, including somatic alterations, clonality, mutational signatures, and longitudinal circulating tumor DNA.</p>
-      </article>
-    </div>
-  </div>
+<section class="editorial-section shell" id="other-studies">
+  <p class="section-kicker">Additional studies</p>
+  <h2>Radiotherapy scheduling and therapeutic target discovery</h2>
+  <article class="study-row">
+    <div><p class="section-kicker">Collaborative preprint · Clinical imaging</p><h3>Can radiotherapy schedules alter tumor migration?</h3></div>
+    <div><p>I contributed the MSK clinical-imaging analysis to a collaboration studying how radiation scheduling relates to tumor migration. The team measured migration in 12 cancer cell lines and modeled how tumor volume and dissemination change during treatment. In simulations, optimized fractionation schedules reduced metastatic seeding relative to the standard schedule.</p>
+    <p>The clinical imaging contribution and the simulated treatment comparison answer different questions. A prospective trial would be needed to establish benefit for patients.</p>
+    <a href="https://doi.org/10.1101/2025.07.02.662373">Graser et al. · Read the preprint →</a></div>
+  </article>
+  <article class="study-row">
+    <div><p class="section-kicker">Independent honors thesis · Cancer genomics</p><h3>Which head and neck cancer targets are accessible to an antibody?</h3></div>
+    <div><p>For my undergraduate thesis, I asked which candidate antigens in head and neck squamous cell carcinoma had evidence of both tumor expression and cell-surface localization. I integrated TCGA, CPTAC, GEO and protein-localization resources to prioritize B7-H3, MMP14, PTK7 and LRRC15 for follow-up.</p>
+    <p>This screen produces a shortlist. Surface accessibility on the relevant cells, internalization and expression in healthy tissue remain experimental questions.</p>
+    <a href="{{ '/cv/#education' | relative_url }}">Honors thesis record →</a></div>
+  </article>
+  <p><a href="{{ '/cv/#research-experience' | relative_url }}">Additional experience in thoracic segmentation, longitudinal imaging and multimodal analysis →</a></p>
 </section>
