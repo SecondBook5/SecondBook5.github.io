@@ -1,0 +1,106 @@
+spatial:
+  title: Spatial structure in lung premalignancy
+  kind: Empirical data · public thesis material
+  image: /assets/images/atlas/spatial.webp
+  preview: /assets/images/atlas/spatial-preview.webp
+  alt: Three tissue maps of stage, CytoTRACE score, and spatial pseudotime.
+  caption: Pathological stage, CytoTRACE and spatial pseudotime provide distinct views of a lung specimen. Pseudotime is an ordering inferred from cross-sectional measurements.
+  source: https://github.com/SecondBook5/masters_thesis/tree/main/figures
+landscape:
+  title: Regulatory quasi-potential across AAH and AIS
+  kind: Model-derived · public thesis figure
+  image: /assets/images/atlas/landscape.webp
+  preview: /assets/images/atlas/landscape-preview.webp
+  alt: Three-dimensional quasi-potential surface in two regulatory principal components.
+  caption: A projection of fitted regulatory geometry across atypical adenomatous hyperplasia and adenocarcinoma in situ. Geometry depends on the fitted model and projection.
+  source: https://github.com/SecondBook5/masters_thesis/blob/main/figures/fig_waddington_landscape.png
+programs:
+  title: Stable context residuals across patient holdouts
+  kind: Empirical data · model-derived estimate
+  image: /assets/images/atlas/programs.webp
+  preview: /assets/images/atlas/programs-preview.webp
+  alt: Forest plot of positive and negative estimated residuals for regulatory programs on the AAH to AIS edge.
+  caption: Signed regulatory residuals from the preinvasive lung edge. The held-out stability criterion tests reproducibility across patient folds. Specimen-scale structure can account for the estimated signal at Visium resolution.
+  source: https://github.com/SecondBook5/masters_thesis/blob/main/figures/fig_stable_programs_forest.png
+par2:
+  title: Epidermal remodeling in secondary lymphedema
+  kind: Empirical data · peer-reviewed study
+  image: /assets/images/atlas/par2.webp
+  preview: /assets/images/atlas/par2-preview.webp
+  alt: Skin staining, integrated single-cell embedding, and cross-cell-type F2RL1 specificity.
+  caption: Selected panels from Park et al., Figure 1. Tissue staining shows epidermal remodeling, while integrated single-cell RNA-seq localizes F2RL1 expression across cell types. The paired keratinocyte RNA comparison elsewhere in Figure 1 did not detect a condition difference. Adapted under CC BY 4.0.
+  source: https://doi.org/10.1002/ctm2.70682
+cellquorum-validation:
+  title: Identity, stimulation and lineage checks
+  kind: Empirical data · public reference studies
+  image: /assets/images/atlas/cellquorum-validation.svg
+  alt: Per-label annotation recall, paired donor interferon responses, and agreement with observed endocrine identity.
+  caption: The panels capture three different validation targets. All eight paired donors show an interferon response. Agreement with observed endocrine identity leaves future progenitor fate untested.
+  source: https://github.com/SecondBook5/CellQuorum/blob/8a2568bf5534176d773b7016ec0c9b55099e4e84/docs/benchmarks/scientific-validation.md
+cellquorum-pipeline:
+  title: Single-cell workflow architecture
+  kind: Architecture
+  image: /assets/images/atlas/cellquorum-pipeline.svg
+  alt: Diagram of CellQuorum study inputs, workflow stages and outputs.
+  caption: The workflow records study design, analysis configuration and stage-level provenance as it moves from input data to reproducible analysis artifacts.
+  source: https://github.com/SecondBook5/CellQuorum/blob/8a2568bf5534176d773b7016ec0c9b55099e4e84/docs/assets/pipeline.svg
+tifzoret:
+  title: Bulk RNA-seq workflow graph
+  kind: Architecture
+  image: /assets/images/atlas/tifzoret-dag.svg
+  alt: Directed acyclic graph of Tifzoret input, QC, differential expression, downstream modules and reporting.
+  caption: Study configuration drives the analysis graph from inputs and explicit contrasts through downstream inference, provenance, and reporting.
+  source: https://github.com/SecondBook5/Tifzoret/blob/c63efde81bff19e31584bf92fc30de0efee197f1/docs/dag.svg
+crrt:
+  title: Structured regulatory transport
+  kind: Architecture
+  image: /assets/images/atlas/crrt.webp
+  preview: /assets/images/atlas/crrt-preview.webp
+  alt: Architecture diagram separating a self field and a context-gated field with staged fitting.
+  caption: The context gate acts on a named pathway subvector. Training first fits a self field, then the context residual, followed by anchored joint refinement.
+  source: https://github.com/SecondBook5/CRRT-UDE/blob/9e294b18d28121568c80c174787fc208b026c010/docs/figures/crrt_ude_schematic_mpl.png
+stagebridge:
+  title: Niche-aware embeddings and transitions
+  kind: Architecture
+  image: /assets/images/atlas/stagebridge.webp
+  preview: /assets/images/atlas/stagebridge-preview.webp
+  alt: StageBridge workflow diagram with atlas references, neighborhood encoding, and transition modeling.
+  caption: The StageBridge package uses atlas references and neighborhood encoding for embedding and transition prediction. This architecture belongs to the StageBridge package.
+  source: https://github.com/SecondBook5/StageBridge/blob/8b4b6b79199a7a447dc2856294f52b429d939293/figures/architecture/stagebridge_ml-1.png
+composition:
+  title: Inferring tissue composition from intensity
+  kind: Conceptual simulation
+  image: /assets/images/atlas/composition.svg
+  alt: Overlapping fat-like and tissue-like Gaussian densities across CT intensity.
+  caption: The two illustrative distributions overlap, so a voxel's intensity supports a probability rather than a certain tissue assignment. The interactive laboratory exposes the likelihood and prior separately.
+  source: /lab/#composition
+radget-fixture:
+  title: Verifying a pinned manifest
+  kind: Engineering validation · synthetic fixture
+  image: /assets/images/atlas/radget-fixture.svg
+  alt: Two CSV manifest shards match their SHA-256 values and reconcile to four series and ten expected files.
+  caption: Generated from the radget v0.2.0 golden manifest. Both shard digests and aggregate counts were recomputed from the fixture. This checks accounting for a small example. It does not exercise a provider download.
+  source: https://github.com/SecondBook5/radget/tree/v0.2.0/tests/golden/tinyfake_manifest
+curvature:
+  title: Differential curvature across lung premalignancy
+  kind: Empirical data · exploratory network analysis
+  image: /assets/images/atlas/curvature.webp
+  preview: /assets/images/atlas/curvature-preview.webp
+  alt: Interaction network colored by differences in curvature from AAH to AIS.
+  caption: Differential Ricci curvature summarizes changes in the geometry of estimated communication networks across the preinvasive edge. An edge measures a property of the fitted network.
+  source: https://github.com/SecondBook5/masters_thesis/blob/main/figures/comm/ricci_differential_curvature_AAH_AIS.png
+regulons:
+  title: Context-associated regulons
+  kind: Empirical data · exploratory regulatory analysis
+  image: /assets/images/atlas/regulons.webp
+  preview: /assets/images/atlas/regulons-preview.webp
+  alt: Circular network of selected context-associated transcription factors and shared targets.
+  caption: The graph summarizes how selected transcription factors share targets and where fitted context residuals differ in sign. Shared targets are useful for prioritizing follow-up mechanisms.
+  source: https://github.com/SecondBook5/masters_thesis/blob/main/figures/fig_rcond_regulon_network.png
+pneumonitis:
+  title: Severe pneumonitis by CT-derived thymic composition
+  kind: Empirical data · peer-reviewed study
+  image: /assets/images/atlas/pneumonitis.svg
+  alt: Grade 3 or higher pneumonitis occurred in 8.0 versus 3.1 percent of low- versus high-pTT patients in RTOG 0617 and in 13.9 versus 5.2 percent at MSK.
+  caption: Rates redrawn from Chaunzwa et al. for two cohorts treated with concurrent chemoradiotherapy. Percent thymic tissue (pTT) was estimated on pretreatment CT. These bars show observed group rates.
+  source: https://doi.org/10.1016/j.jtho.2026.103949

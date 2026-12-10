@@ -1,0 +1,29 @@
+/* Portfolio additions: scoped styles that preserve the existing research pages. */
+.site-nav { gap: clamp(12px, 1.9vw, 25px); }
+.hero .primary-portfolio-link { background: var(--accent); color: #fff; padding: 7px 15px; border-radius: 3px; border: 1px solid var(--accent); }
+.hero .primary-portfolio-link:hover { background: #173d39; text-decoration: none; }
+.hero .hero-links { align-items: center; }
+.portfolio-evidence { background: var(--surface-soft); }
+.portfolio-benchmark { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: center; margin-top: 32px; }
+.benchmark-story h3, .portfolio-benchmark h3, .software-card h3 { font-family: ui-serif, Georgia, serif; font-size: clamp(23px, 2.6vw, 32px); font-weight: 500; line-height: 1.2; margin: 0 0 12px; }
+.benchmark-note { color: var(--muted); font-size: 14px; }
+.benchmark-chart { margin: 0; padding: clamp(18px, 3vw, 34px); background: var(--surface); border: 1px solid var(--line); }
+.benchmark-chart figcaption { font-size: 14px; font-weight: 700; margin-bottom: 24px; }
+.benchmark-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 20px 0 7px; font-size: 14px; }
+.benchmark-row strong { font-size: 22px; font-variant-numeric: tabular-nums; }
+.benchmark-track { height: 22px; background: #e8edeb; }
+.benchmark-track span { display: block; height: 100%; background: #7b9290; }
+.benchmark-track.revised span { background: #234f4b; }
+.benchmark-axis { display: flex; justify-content: space-between; margin-top: 7px; font-size: 11px; color: var(--muted); }
+.benchmark-chart small { display: block; margin-top: 20px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.software-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.software-card { padding: clamp(20px, 3vw, 34px); border: 1px solid var(--line); border-top: 3px solid var(--accent); background: var(--surface); display: flex; flex-direction: column; align-items: flex-start; }
+.software-card p { margin: 0 0 13px; }
+.software-card .software-evidence { font-size: 13px; color: var(--muted); font-weight: 650; margin-top: auto; }
+.software-links { display: flex; flex-wrap: wrap; gap: 10px 20px; font-size: 14px; font-weight: 650; }
+.atlas-figure { margin: 32px 0 0; }
+.atlas-figure img { display: block; width: auto; max-width: 100%; max-height: 650px; object-fit: contain; margin: auto; background: white; }
+.atlas-figure a:has(img) { display: block; background: white; border: 1px solid var(--line); padding: clamp(8px, 2vw, 20px); }
+.atlas-figure figcaption { max-width: 85ch; margin: 12px auto 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
+@media (max-width: 760px) { .portfolio-benchmark, .software-grid { grid-template-columns: 1fr; gap: 20px; } .site-nav { flex-wrap: wrap; justify-content: flex-start; gap: 6px 14px; } .site-nav a { padding: 8px 0; } .nav-shell { flex-wrap: wrap; gap: 6px; padding-top: 10px; padding-bottom: 10px; } .benchmark-row { font-size: 13px; } }
+@media print { .software-grid, .portfolio-benchmark { display: block; } .software-card, .atlas-figure, .benchmark-chart { break-inside: avoid; } }

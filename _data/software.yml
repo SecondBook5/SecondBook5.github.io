@@ -1,0 +1,81 @@
+- id: cellquorum
+  name: CellQuorum
+  domain: Single-cell genomics
+  release: Public source · version 0.1.0 in package metadata
+  intro: Configuration-driven single-cell and single-nucleus workflows with explicit study design, replicate-aware analyses and run provenance.
+  flow: ["AnnData + study design", "QC and typed stages", "Donor-aware inference", "Reports + receipts"]
+  figure: cellquorum-validation
+  repo: https://github.com/SecondBook5/CellQuorum
+  docs: https://github.com/SecondBook5/CellQuorum/blob/main/docs/guide/scc-study.md
+  evidence_url: https://github.com/SecondBook5/CellQuorum/blob/main/docs/benchmarks/scientific-validation.md
+  validation: On the public Kang PBMC dataset, each of eight donor pairs increased interferon scores across three scoring methods. The validation report reconciles exported figures with source tables and records failures, including low CD8 recall for the evaluated annotation methods.
+  limits: Method agreement depends on the cohort, reference labels and statistical unit. Observed endocrine identity leaves future cell fate untested.
+  code: |
+    # From a source checkout
+    python -m pip install -e .
+    cellquorum demo my_demo
+    cellquorum plan --config my_demo/config.yaml
+    cellquorum run --config my_demo/config.yaml -o my_demo/run
+- id: tifzoret
+  name: Tifzoret
+  domain: Bulk transcriptomics
+  release: v0.1.1 · archived on Zenodo
+  intro: A Snakemake workflow for bulk RNA-seq that formalizes count inputs, covariates and contrasts, then records their downstream artifacts.
+  flow: ["Counts + samples", "Validate study contract", "Fit explicit contrasts", "Pathways + reports"]
+  figure: tifzoret
+  repo: https://github.com/SecondBook5/Tifzoret
+  docs: https://github.com/SecondBook5/Tifzoret/tree/main/docs
+  release_url: https://doi.org/10.5281/zenodo.23852865
+  evidence_url: https://github.com/SecondBook5/Tifzoret/blob/c63efde81bff19e31584bf92fc30de0efee197f1/tests/test_verification.py
+  validation: The public verification suite passed all three checks in the reviewed source revision. Its fixtures check that changed values and unexpected tables fail verification, and exercise count, differential-expression and figure comparisons.
+  limits: Mouse is the stable target. The human provider has schema-level coverage and is still building parity fixtures.
+  code: |
+    # From a source checkout
+    python -m pip install -e '.[workflow]'
+    tifzoret init my-study --input counts
+    tifzoret validate my-study/project.yaml
+    tifzoret dry-run my-study/project.yaml
+- id: stagebridge
+  alias: crrt-ude
+  name: StageBridge
+  domain: Mathematical biology
+  release: Thesis project · CRRT-UDE implementation
+  intro: I developed StageBridge to study epithelial progression across pathological stages. Its CRRT-UDE model estimates a context-associated displacement in regulatory activity. The two public repositories document complementary parts of this thesis project.
+  flow: ["Regulatory state + niche", "Within-stratum coupling", "Self + context fields", "Endpoint residual"]
+  figure: crrt
+  repo: https://github.com/SecondBook5/CRRT-UDE
+  docs: https://github.com/SecondBook5/CRRT-UDE#reproduction
+  evidence_url: https://github.com/SecondBook5/CRRT-UDE#key-results
+  validation: Synthetic Tier-2 cosine recovery increased from 0.27 to 0.84 after revising the coupling. The benchmark also identifies regimes where recovery breaks down. Patient-held-out stability and matched shuffles address separate empirical questions.
+  limits: The endpoint contrast depends on the fitted coupling and field decomposition. The stage coordinate is normalized pseudo-progression.
+  code: |
+    # From the ude-core checkout
+    python -m pip install -e '.[dev]' torch
+    python -m pytest tests/test_identifiability_benchmark.py
+  companion:
+    name: StageBridge neighborhood models
+    repo: https://github.com/SecondBook5/StageBridge
+    docs: https://github.com/SecondBook5/StageBridge/blob/v1.1-dev/notebooks/01_quickstart.ipynb
+    description: The v1.1-dev branch contains neighborhood encoders, transition predictors and ablations for investigating spatial representations. Its synthetic demo exercises that implementation.
+    code: |
+      # From the StageBridge v1.1-dev checkout
+      python -m pip install -e '.[dev]'
+      python run.py demo --epochs 5
+- id: radget
+  name: radget
+  domain: Imaging data engineering
+  release: v0.2.0 · tagged release
+  intro: Reproducible discovery, retrieval, verification and citation for public medical imaging and companion datasets.
+  flow: ["Registry + source indexes", "Versioned manifest", "Checked download", "Verify + cite"]
+  figure: radget-fixture
+  repo: https://github.com/SecondBook5/radget
+  docs: https://github.com/SecondBook5/radget/blob/main/docs/verify.md
+  release_url: https://github.com/SecondBook5/radget/releases/tag/v0.2.0
+  evidence_url: https://github.com/SecondBook5/radget#verification-and-provenance
+  validation: The verification contract checks manifest shard hashes, then checks per-object file counts, byte counts or provider digests as available. Repository tests check the on-disk layout for every registered dataset.
+  limits: The tool refuses controlled-access files. Verification strength depends on the metadata the upstream provider supplies.
+  code: |
+    python -m pip install 'git+https://github.com/SecondBook5/radget@v0.2.0'
+    radget info nsclc_radiogenomics
+    radget manifest rider_lung_ct
+    radget cite rider_lung_ct --format bibtex

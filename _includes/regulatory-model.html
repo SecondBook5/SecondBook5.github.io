@@ -1,0 +1,22 @@
+<section class="editorial-section shell" id="model">
+  <p class="section-kicker">Model and estimand</p>
+  <h2>A conditional endpoint contrast</h2>
+  <div class="equation">
+    <math display="block" aria-label="Derivative of z with respect to tau equals A z plus b plus B r of z plus C times r of z elementwise multiplied by g of w, plus rho self plus rho context">
+      <mfrac><mrow><mi>d</mi><mi>z</mi></mrow><mrow><mi>d</mi><mi>τ</mi></mrow></mfrac>
+      <mo>=</mo><mi>A</mi><mi>z</mi><mo>+</mo><mi>b</mi><mo>+</mo><mi>B</mi><mi>r</mi><mo>(</mo><mi>z</mi><mo>)</mo>
+      <mo>+</mo><mi>C</mi><mo>[</mo><mi>r</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>⊙</mo><mi>g</mi><mo>(</mo><mi>w</mi><mo>)</mo><mo>]</mo>
+      <mo>+</mo><msub><mi>ρ</mi><mi>s</mi></msub><mo>+</mo><msub><mi>ρ</mi><mi>c</mi></msub>
+    </math>
+  </div>
+  <p class="reading-copy">The model transports regulatory state <var>z</var> along a normalized pathological stage coordinate <var>τ</var>. The pathway subvector <var>r(z)</var> enters both the intrinsic branch and a branch gated by spatial context <var>w</var>. The ρ terms are learned residuals.</p>
+  <div class="equation">
+    <math display="block" aria-label="R conditional equals the full endpoint flow minus the self endpoint flow under the same stratum coupling">
+      <msub><mi>R</mi><mtext>cond</mtext></msub><mo>(</mo><mi>z</mi><mo>,</mo><mi>w</mi><mo>;</mo><mi>c</mi><mo>)</mo><mo>=</mo>
+      <msub><mi>Φ</mi><mtext>full</mtext></msub><mo>(</mo><mi>z</mi><mo>,</mo><mi>w</mi><mo>|</mo><msubsup><mi>π</mi><mi>c</mi><mo>*</mo></msubsup><mo>)</mo><mo>−</mo>
+      <msub><mi>Φ</mi><mtext>self</mtext></msub><mo>(</mo><mi>z</mi><mo>|</mo><msubsup><mi>π</mi><mi>c</mi><mo>*</mo></msubsup><mo>)</mo>
+    </math>
+  </div>
+  <p class="reading-copy">Both endpoints use the same coupling within a coarse niche stratum <var>c</var>. The difference estimates context-associated displacement under the fitted model. Individual lineage reconstruction would require longitudinal evidence.</p>
+  <p><a class="text-link" href="{{ '/lab/#transport' | relative_url }}">Explore coupling and vector fields →</a></p>
+</section>

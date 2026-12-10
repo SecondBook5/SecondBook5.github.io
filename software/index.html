@@ -1,0 +1,42 @@
+---
+layout: portfolio
+page_title: Software
+nav: software
+description: Public computational biology software by AJ Book, with documented workflows, validation evidence and usage examples.
+---
+<header class="page-header"><div class="shell">
+  <p class="eyebrow">Open research software</p>
+  <h1>Scientific software</h1>
+  <p class="page-lede">I build software that makes the study design, model assumptions and provenance visible in the result.</p>
+  <nav class="in-page-nav" aria-label="Software projects">
+    {% for package in site.data.software %}<a href="#{{ package.id }}">{{ package.name }}</a>{% endfor %}
+  </nav>
+</div></header>
+{% for package in site.data.software %}
+<section class="editorial-section shell software-section" id="{{ package.id }}">
+  {% if package.alias %}<span id="{{ package.alias }}"></span>{% endif %}
+  <div class="section-head">
+    <div><p class="section-kicker">{{ package.domain }}</p><h2>{{ package.name }}</h2><p class="release-line">{% if package.release_url %}<a href="{{ package.release_url }}">{{ package.release }}</a>{% else %}{{ package.release }}{% endif %}</p></div>
+    <div class="plate-links"><a href="{{ package.repo }}">Source →</a><a href="{{ package.docs }}">Documentation →</a></div>
+  </div>
+  <p class="section-intro">{{ package.intro }}</p>
+  <ol class="architecture-flow" aria-label="{{ package.name }} workflow">
+    {% for step in package.flow %}<li>{{ step }}</li>{% endfor %}
+  </ol>
+  <div class="editorial-split">
+    <div>
+      <h3>Validation and limits</h3>
+      <p>{{ package.validation }}</p><p>{{ package.limits }}</p>
+      <a class="text-link" href="{{ package.evidence_url }}">Review the evidence →</a>
+    </div>
+    <div><h3>Quick start</h3><pre><code>{{ package.code | escape }}</code></pre></div>
+  </div>
+  {% if package.companion %}
+  <details class="companion-source"><summary>{{ package.companion.name }} · companion repository</summary>
+    <p>{{ package.companion.description }}</p><pre><code>{{ package.companion.code | escape }}</code></pre>
+    <a href="{{ package.companion.repo }}">Repository →</a> · <a href="{{ package.companion.docs }}">Example notebook →</a>
+  </details>
+  {% endif %}
+  {% if package.figure %}{% include atlas-figure.html id=package.figure %}{% endif %}
+</section>
+{% endfor %}

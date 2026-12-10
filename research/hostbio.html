@@ -4,7 +4,6 @@ page_title: HostBio / Comp-MRF
 nav: research
 permalink: /research/hostbio/
 description: HostBio and Comp-MRF, AJ Book's work on probabilistic host-tissue phenotyping from routine clinical CT.
-og_image: /assets/images/research/hostbio-compmrf-posterior-map.png
 ---
 
 <header class="project-hero">
@@ -13,28 +12,27 @@ og_image: /assets/images/research/hostbio-compmrf-posterior-map.png
       <a class="back-link" href="{{ '/research/' | relative_url }}">← Research</a>
       <p class="eyebrow">Quantitative imaging · Host biology</p>
       <h1>HostBio / Comp-MRF</h1>
-      <p class="project-lede">Treating routine clinical CT as a quantitative measurement of host tissue state, then asking whether the inferred phenotype survives contact with biology outside the image.</p>
+      <p class="project-lede">Patients with less residual thymic tissue on pretreatment CT had higher rates of severe pneumonitis in two lung cancer cohorts.</p>
     </div>
   </div>
 </header>
 
-<section class="project-visual-section">
-  <div class="shell">
-    <figure class="project-hero-figure">
-      <img src="{{ '/assets/images/research/hostbio-compmrf-posterior-map.png' | relative_url }}" alt="Axial, coronal, and sagittal thoracic CT views showing voxel-level posterior estimates of thymic fat and parenchymal tissue composition from HostBio Comp-MRF">
-      <figcaption>Voxel-level posterior estimates of thymic tissue composition from routine thoracic CT.</figcaption>
-    </figure>
+<section class="editorial-section shell">
+  <p class="section-kicker">Published empirical result</p>
+  <h2>Severe pneumonitis by thymic composition</h2>
+  <div class="table-scroll" role="region" aria-label="Pneumonitis results" tabindex="0">
+  <table class="evidence-table">
+    <caption>Grade 3 or higher pneumonitis after concurrent chemoradiotherapy</caption>
+    <thead><tr><th scope="col">Cohort</th><th scope="col">Low pTT</th><th scope="col">High pTT</th></tr></thead>
+    <tbody><tr><th scope="row">RTOG 0617 (n = 453)</th><td>8.0%</td><td>3.1%</td></tr>
+    <tr><th scope="row">MSK (n = 230)</th><td>13.9%</td><td>5.2%</td></tr></tbody>
+  </table>
   </div>
+  <p class="reading-copy">The study estimated percent thymic tissue (pTT) using automated segmentation and Gaussian mixture modeling. Higher pTT was associated with lower severe pneumonitis rates after accounting for lung V20. These are cohort associations. Thymic immune function requires separate measurement.</p>
+  <p><a class="text-link" href="https://doi.org/10.1016/j.jtho.2026.103949">Read the study →</a></p>
 </section>
 
-<section class="project-facts-section">
-  <div class="shell project-facts">
-    <div><span class="fact-label">Origin</span><strong>Conceived and engineered at MSK</strong></div>
-    <div><span class="fact-label">Scale</span><strong>1,078 patients across four NSCLC cohorts</strong></div>
-    <div><span class="fact-label">Translation</span><strong>Implemented through MIM Development</strong></div>
-    <div><span class="fact-label">Validation</span><strong>Immune, genomic, treatment, and outcome data</strong></div>
-  </div>
-</section>
+
 
 <section class="project-story-section">
   <div class="shell story-grid">
@@ -57,41 +55,14 @@ og_image: /assets/images/research/hostbio-compmrf-posterior-map.png
     </aside>
     <div class="story-copy">
       <p>The original insight came from recognizing a structural analogy with deconvolution problems in spatial transcriptomics: a measured unit can contain mixtures of underlying biological components. The analogy is useful, but the physics are different. CT requires a model of partial-volume mixing, acquisition variability, and contrast effects rather than a transcript-count model.</p>
-      <p>Comp-MRF therefore estimates tissue-composition posteriors using scan-adaptive mixture modeling, nuisance-component handling, and within-scan reference tissues. Spatial regularization is an extension under development, not a component of the deployed formulation. The output remains interpretable at the level of biological composition rather than becoming an opaque image embedding.</p>
+      <p>Comp-MRF therefore estimates tissue-composition posteriors using scan-adaptive mixture modeling, nuisance-component handling, and within-scan reference tissues. The published pTT result uses Gaussian mixture modeling. A spatially regularized composition map would require separate validation. The output remains interpretable at the level of biological composition rather than becoming an opaque image embedding.</p>
     </div>
   </div>
 </section>
 
-<section class="project-story-section">
-  <div class="shell story-grid">
-    <aside class="story-rail">
-      <p class="section-kicker">Validation at scale</p>
-      <h2>The phenotype has to earn its biological interpretation.</h2>
-    </aside>
-    <div class="story-copy">
-      <p>I validate HostBio-derived thymic phenotypes against measurements that do not come from CT. Across 1,078 patients in four independent NSCLC cohorts, including randomized RTOG-0617, the analyses integrate immune profiling, targeted tumor and cfDNA sequencing, treatment exposure, toxicity, response, and survival.</p>
-      <p>Published and preprint studies evaluate treatment-context-dependent associations with clinical outcomes and toxicity. Additional immune and treatment-response analyses are ongoing. The point is not that CT substitutes for immunology. It is that imaging can provide a scalable host phenotype whose biological meaning can be tested directly.</p>
-      <div class="evidence-callout">
-        <span><small>Independent cohorts</small><strong>4</strong></span>
-        <span><small>Patients</small><strong>1,078</strong></span>
-        <span><small>Randomized data</small><strong>RTOG-0617</strong></span>
-      </div>
-    </div>
-  </div>
-</section>
 
-<section class="project-story-section alt-section">
-  <div class="shell story-grid">
-    <aside class="story-rail">
-      <p class="section-kicker">Generalization</p>
-      <h2>From one organ to a host-state measurement layer.</h2>
-    </aside>
-    <div class="story-copy">
-      <p>The same framework is being extended beyond thymus to coordinated phenotyping of skeletal muscle, adipose tissue, liver, adrenal, thyroid, and other host compartments. In resectable NSCLC, ongoing work integrates thymic activity and myosteatosis with PD-L1, tumor genomics, chromosomal instability, toxicity, and pathologic response to study host immunometabolic state.</p>
-      <p>This broader program also includes deep-learning segmentation, pretrained CT risk models, serial cone-beam CT, and longitudinal imaging. The common objective is not simply better image analysis. It is to define quantitative measurements that can support biological and clinical inference.</p>
-    </div>
-  </div>
-</section>
+
+
 
 <section class="project-story-section inference-section">
   <div class="shell story-grid">
@@ -106,6 +77,7 @@ og_image: /assets/images/research/hostbio-compmrf-posterior-map.png
   </div>
 </section>
 
+<section class="editorial-section shell">{% include atlas-figure.html id="composition" %}</section>
 <section class="project-outputs-section">
   <div class="shell">
     <div class="section-head compact-head">
@@ -116,9 +88,7 @@ og_image: /assets/images/research/hostbio-compmrf-posterior-map.png
     </div>
     <ul class="output-list">
       <li class="output-item"><p class="output-meta">Journal of Thoracic Oncology · 2026</p><p class="output-title"><a href="https://doi.org/10.1016/j.jtho.2026.103949">Thymic Composition Predicts Radiation Pneumonitis in Locally Advanced NSCLC</a></p></li>
-      <li class="output-item"><p class="output-meta">Shared first author · manuscript under review · 2026</p><p class="output-title">CT-Derived Thymic Involution Is Associated with a Peripheral CD8+ Inhibitory-Receptor Phenotype and Inferior Survival in Unresected Locally Advanced NSCLC</p></li>
       <li class="output-item"><p class="output-meta">medRxiv · 2025</p><p class="output-title"><a href="https://doi.org/10.1101/2025.10.20.25338395">Thymus Composition, Disease Control, and Toxicity in Locally Advanced Lung Cancer</a></p></li>
-      <li class="output-item"><p class="output-meta">Shared first author · manuscript in preparation · 2026</p><p class="output-title">CT-Derived Host Immuno-Metabolic Phenotyping Predicts Response to Neoadjuvant Chemoimmunotherapy in Resectable Locally Advanced NSCLC</p></li>
     </ul>
   </div>
 </section>

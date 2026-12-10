@@ -1,0 +1,18 @@
+- name: Mathematical biology
+  project: StageBridge
+  question: How does the local niche shape regulatory progression?
+  description: In my CRRT-UDE model, WNT and JAK–STAT had opposing context-associated residuals during preinvasive lung progression. Held-out analysis supported a specimen-scale signal.
+  path: /research/stagebridge/
+  figure: programs
+- name: Systems immunology
+  project: Secondary lymphedema
+  question: How does inflammation persist after lymphatic injury?
+  description: Human skin showed epidermal remodeling and elevated PAR2 protein. Mouse perturbations implicated keratinocyte PAR2 in type 2 inflammation after lymphatic injury.
+  path: /research/lymphedema/
+  figure: par2
+- name: Quantitative imaging
+  project: HostBio / Comp-MRF
+  question: What can routine CT measure about host tissue?
+  description: Lower residual thymic tissue on pretreatment CT was associated with more severe pneumonitis in two lung cancer cohorts.
+  path: /research/hostbio/
+  figure: pneumonitis
