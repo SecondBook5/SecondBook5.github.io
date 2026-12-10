@@ -1,20 +1,20 @@
 /* Shared typography and surfaces for research, software, and the methods lab. */
 :root {
-  --bg: #f9f7f1;
+  --bg: #fafbf9;
   --surface: #fffdf8;
   --surface-soft: #efeee6;
   --ink: #152b30;
   --text: #20353a;
   --muted: #4f6365;
   --line: #cbcfc4;
-  --accent: #922f2a;
+  --accent: #305e50;
   --editorial-serif: Georgia, "Times New Roman", serif;
   --editorial-sans: system-ui, -apple-system, sans-serif;
 }
 html { scroll-behavior: auto; }
 body { background: var(--bg); color: var(--ink); font-family: var(--editorial-sans); }
 .shell { width: min(1290px, calc(100% - 104px)); }
-.site-header { background: var(--bg); border-top: 4px solid var(--accent); border-bottom: 1px solid var(--line); position: relative; }
+.site-header { background: var(--bg); border-top: 0; border-bottom: 1px solid var(--line); position: relative; }
 .nav-shell { min-height: 76px; gap: 24px; }
 .brand { font: 700 1.75rem/1 var(--editorial-serif); color: var(--ink); white-space: nowrap; }
 .site-nav a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: .3em; }
@@ -181,3 +181,21 @@ pre { overflow: auto; background: #142c33; color: #fffdf8; padding: 16px; font-s
 .companion-source summary { cursor: pointer; font-weight: 650; }
 @media (max-width: 760px) { .study-row { grid-template-columns: 1fr; gap: 4px; } }
 .more-studies .text-link { white-space: normal; }
+
+/* Give the personal introduction a comfortable reading measure. */
+.personal-page { max-width: 1000px; padding-block: clamp(30px, 5vw, 70px); }
+.personal-intro { display: grid; grid-template-columns: minmax(100px, 155px) minmax(0, 61ch); gap: clamp(22px, 4vw, 54px); align-items: start; }
+.personal-intro img { display: block; width: 100%; height: auto; }
+.personal-page h1 { margin: 0; font: 550 clamp(2rem, 4vw, 3.3rem)/1.05 var(--editorial-sans); letter-spacing: -.05em; }
+.personal-page h2 { margin: 0 0 1rem; font-size: clamp(1.8rem, 3vw, 2.45rem); }
+.personal-page p { line-height: 1.65; }
+.personal-intro nav { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+.personal-thesis, .personal-studies { border-top: 1px solid var(--line); margin-top: clamp(30px, 4vw, 52px); padding-top: 30px; }
+.personal-thesis { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(22px, 4vw, 60px); align-items: start; }
+.personal-studies p { max-width: 68ch; }
+.personal-studies h3 { margin: 1.5rem 0 .3rem; font-size: 1.35rem; }
+.personal-thesis .thesis-film figcaption { padding-inline: 0; background: var(--bg); }
+@media (max-width: 700px) {
+  .personal-intro, .personal-thesis { grid-template-columns: minmax(0, 1fr); }
+  .personal-intro img { width: 104px; }
+}

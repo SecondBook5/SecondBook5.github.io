@@ -3,40 +3,33 @@ layout: portfolio
 page_title: Home
 description: AJ Book studies how biological context shapes cellular and tissue behavior using mathematical models, spatial genomics, and quantitative imaging.
 ---
-<header class="editorial-hero shell">
-  <div>
-    <p class="eyebrow">AJ Book · Computational biology</p>
-    <h1>How does context <em>shape biology?</em></h1>
-    <p class="hero-summary">I develop models to study how the local niche shapes gene regulation, how inflammation remodels tissue, and what clinical images reveal about host biology.</p>
-    <p class="hero-affiliation">Research Assistant at Memorial Sloan Kettering Cancer Center</p>
-    <div class="editorial-actions">
-      <a class="primary-action" href="{{ '/research/' | relative_url }}">Explore research <span aria-hidden="true">→</span></a>
-      <a class="text-link" href="{{ '/cv/' | relative_url }}">Curriculum vitae →</a>
+<div class="personal-page shell">
+  <header class="personal-intro">
+    <img src="{{ '/assets/images/aj-book.webp' | relative_url }}" width="198" height="198" alt="AJ Book">
+    <div>
+      <h1>AJ Book</h1>
+      <p>I’m a research assistant at Memorial Sloan Kettering. I study how cells respond to the tissue around them. Most of my work on this question has been in the lung and in skin affected by lymphedema.</p>
+      <p>I studied biochemistry and mathematics at Yeshiva University and completed my master’s in bioinformatics at Johns Hopkins.</p>
+      <nav aria-label="Academic profile"><a href="{{ '/cv/' | relative_url }}">CV</a><a href="{{ '/publications/' | relative_url }}">Publications</a><a href="https://github.com/SecondBook5">GitHub</a></nav>
     </div>
-  </div>
-  {% include thesis-film.html id="trajectory" %}
-</header>
-{% include research-pillars.html %}
-<div class="shell more-studies"><a class="text-link" href="{{ '/research/#other-studies' | relative_url }}">Explore my work on radiotherapy scheduling and therapeutic target discovery →</a></div>
-<section class="editorial-section shell">
-  <div class="section-head">
-    <div><p class="section-kicker">Methods development</p><h2>Can the model recover a known effect?</h2></div>
-    <a class="text-link" href="{{ '/figures/' | relative_url }}">Scientific figure gallery →</a>
-  </div>
-  <div class="editorial-split">
-    <div class="benchmark-story">
-      <p>In my thesis, pairing samples by epithelial state alone recovered the direction of a simulated effect in latent space, but recovery weakened after projection into regulatory space. I revised the pairing to compare stages within similar tissue niches.</p>
-      <p>On the human lung data, held-out analysis supported a small, reproducible context residual. A matched shuffle bounded the evidence for receiver-local effects at Visium resolution.</p>
-      <a class="text-link" href="{{ '/research/stagebridge/#recovery' | relative_url }}">Read the benchmark and its limits →</a>
+  </header>
+  <section class="personal-thesis">
+    <div>
+      <h2>Lung precancer</h2>
+      <p>For my master’s thesis, I wanted to know whether epithelial cells change differently depending on which immune and stromal cells surround them. The lung specimens came from different stages of disease. I could compare those stages, but I couldn’t watch any one lesion progress.</p>
+      <p>I built <a href="{{ '/research/stagebridge/' | relative_url }}">StageBridge</a> to make that comparison. An early version struggled to recover a regulatory effect I had put into simulated data. I recovered the effect more accurately when I compared epithelial states from similar tissue environments across stages.</p>
+      <p>In the human specimens, adding tissue context shifted the model’s estimates for WNT and JAK–STAT activity in opposite directions. I could reproduce that pattern across held-out patients. I couldn’t pin it on a particular neighboring cell.</p>
+      <a href="{{ '/research/stagebridge/#recovery' | relative_url }}">How I tested the model</a>
     </div>
-    {% include recovery_benchmark.html %}
-  </div>
-</section>
-<section class="editorial-section shell">
-  <div class="section-head"><div><p class="section-kicker">Open research software</p><h2>Tools for reproducible inference</h2></div><a class="text-link" href="{{ '/software/' | relative_url }}">Software portfolio →</a></div>
-  <ul class="software-index">
-    {% for package in site.data.software %}
-    <li><a href="{{ '/software/' | relative_url }}#{{ package.id }}"><strong>{{ package.name }}</strong><span>{{ package.domain }}</span><span aria-hidden="true">→</span></a></li>
-    {% endfor %}
-  </ul>
-</section>
+    {% include thesis-film.html id="trajectory" %}
+  </section>
+  <section class="personal-studies">
+    <h2>Other work</h2>
+    <h3><a href="{{ '/research/lymphedema/' | relative_url }}">Skin inflammation after lymphatic injury</a></h3>
+    <p>I co-authored a study of the role of keratinocytes in secondary lymphedema. We found elevated PAR2 protein in affected human skin. Experiments in mice implicated keratinocyte PAR2 in the inflammatory response to lymphatic injury.</p>
+    <h3><a href="{{ '/research/hostbio/' | relative_url }}">Measuring thymic tissue on CT</a></h3>
+    <p>How much thymic tissue remains visible on a routine chest scan? In two lung cancer cohorts, patients with less residual thymic tissue before treatment experienced severe pneumonitis more often. My imaging work includes methods for estimating tissue composition when a single voxel contains a mixture.</p>
+    <p><a href="{{ '/research/#other-studies' | relative_url }}">Radiotherapy scheduling and my undergraduate thesis on head and neck cancer</a></p>
+    <p><a href="{{ '/software/' | relative_url }}">Research software and examples</a></p>
+  </section>
+</div>
