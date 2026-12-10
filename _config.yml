@@ -31,3 +31,7 @@ compress_html:
 port: 4000
 host: 0.0.0.0
 safe: false
+
+# The legacy CT image has no public study attribution in the repository.
+exclude:
+  - assets/images/research/hostbio-compmrf-posterior-map.png

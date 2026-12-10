@@ -4,7 +4,7 @@ page_title: StageBridge
 nav: research
 permalink: /research/stagebridge/
 description: StageBridge, AJ Book's Johns Hopkins master's thesis on context-conditioned regulatory progression from cross-sectional spatial and single-nucleus transcriptomics.
-og_image: /assets/images/research/stagebridge-spatial-progression.png
+og_image: /assets/images/atlas/spatial.webp
 ---
 
 <header class="stagebridge-hero">
@@ -13,7 +13,7 @@ og_image: /assets/images/research/stagebridge-spatial-progression.png
       <a class="back-link stagebridge-back-link" href="{{ '/research/' | relative_url }}">← Research</a>
       <p class="eyebrow">Spatial genomics · Regulatory dynamics</p>
       <h1>StageBridge</h1>
-      <p class="project-lede">How does tissue context relate to regulatory progression in premalignant lung epithelium?</p>
+      <p class="project-lede">In premalignant lung epithelium, context-associated regulatory changes were reproducible across held-out patients, with evidence strongest at the specimen scale.</p>
       <p class="stagebridge-hero-text">Developed for my Johns Hopkins M.S. thesis, StageBridge integrates spatial and single-nucleus transcriptomics with interpretable regulatory modeling to test what niche-associated progression can be inferred from cross-sectional human tissue.</p>
       <div class="stagebridge-hero-meta">
         <span>Spatial + snRNA-seq</span>
@@ -22,10 +22,10 @@ og_image: /assets/images/research/stagebridge-spatial-progression.png
       </div>
     </div>
     <figure class="stagebridge-hero-art">
-      <a class="stagebridge-image-link" href="https://github.com/SecondBook5/masters_thesis/blob/main/figures/fig_waddington_landscape.png" target="_blank" rel="noopener" aria-label="Open the Waddington landscape figure at full resolution">
-        <img src="https://raw.githubusercontent.com/SecondBook5/masters_thesis/main/figures/fig_waddington_landscape.png" alt="StageBridge regulatory landscape over AAH and AIS epithelial states with inferred model-supported trajectories">
+      <a class="stagebridge-image-link" href="{{ '/assets/images/atlas/landscape.webp' | relative_url }}" data-expand-image data-image-title="Regulatory quasi-potential landscape" aria-label="Enlarge the regulatory quasi-potential landscape">
+        <img src="{{ '/assets/images/atlas/landscape-preview.webp' | relative_url }}" alt="StageBridge regulatory landscape over AAH and AIS epithelial states with inferred model-supported trajectories">
       </a>
-      <figcaption>Regulatory-field geometry over observed AAH/AIS epithelial states. This visualizes model-supported conditional structure, not a reconstructed patient trajectory. Click to open the full figure.</figcaption>
+      <figcaption>Regulatory-field geometry over observed AAH/AIS epithelial states. This visualizes model-supported conditional structure, not a reconstructed patient trajectory. <a href="https://github.com/SecondBook5/masters_thesis/blob/main/figures/fig_waddington_landscape.png">Source →</a></figcaption>
     </figure>
   </div>
 </header>
@@ -36,6 +36,18 @@ og_image: /assets/images/research/stagebridge-spatial-progression.png
     <div><span class="fact-label">State space</span><strong>773 TF + pathway activities</strong></div>
     <div><span class="fact-label">Model</span><strong>Context-conditioned regulatory transport</strong></div>
     <div><span class="fact-label">Evaluation</span><strong>Recoverability, donor holdout, external null</strong></div>
+  </div>
+</section>
+
+<section class="editorial-section shell">
+  <div class="section-head"><div><p class="section-kicker">Public thesis results · AAH to AIS</p><h2>The niche-associated signal is program-specific</h2></div></div>
+  <div class="editorial-split">
+    <div class="reading-copy">
+      <p>The preinvasive analysis estimated positive WNT and negative JAK–STAT context residuals across patient holdouts. These directions describe differences between fitted full and self-only endpoints for regulatory activity scores.</p>
+      <p>The fitted self field accounted for most modeled progression. Shuffling context within matched strata preserved endpoint performance, so the reproducible residual supports a specimen-scale association at Visium resolution. Receiver-local mechanism would require higher-resolution or perturbational evidence.</p>
+      <a class="text-link" href="https://github.com/SecondBook5/CRRT-UDE#real-data-analysis">Public model report →</a>
+    </div>
+    {% include atlas-figure.html id="programs" %}
   </div>
 </section>
 
@@ -61,14 +73,11 @@ og_image: /assets/images/research/stagebridge-spatial-progression.png
       </div>
       <p>StageBridge separates an epithelial-state field from a niche-associated field and learns how local tissue context redirects regulatory transport.</p>
     </div>
-    <figure class="stagebridge-showcase-figure stagebridge-schematic-figure">
-      <a class="stagebridge-image-link" href="https://github.com/SecondBook5/masters_thesis/blob/main/crrt_ude_schematic.png" target="_blank" rel="noopener" aria-label="Open the CRRT-UDE architecture schematic at full resolution">
-        <img loading="lazy" src="https://raw.githubusercontent.com/SecondBook5/masters_thesis/main/crrt_ude_schematic.png" alt="CRRT-UDE StageBridge architecture showing receiver state, spatial context, context-gated vector-field decomposition, and conditional regulatory transport">
-      </a>
-      <figcaption>CRRT-UDE architecture: regulatory receiver state, niche context, context-gated field decomposition, and conditional transport. Click to open the full figure.</figcaption>
-    </figure>
+    {% include atlas-figure.html id="crrt" %}
   </div>
 </section>
+
+{% include regulatory-model.html %}
 
 <section class="project-story-section alt-section">
   <div class="shell story-grid">
@@ -92,26 +101,14 @@ og_image: /assets/images/research/stagebridge-spatial-progression.png
       </div>
       <p>The project uses geometric and regulatory readouts to ask whether niche-associated dynamics are localized, structured, and biologically interpretable.</p>
     </div>
-    <div class="stagebridge-visual-grid">
-      <figure class="stagebridge-visual-card stagebridge-visual-card-dark">
-        <div class="visual-card-label">Differential geometry</div>
-        <a class="stagebridge-image-link" href="https://github.com/SecondBook5/masters_thesis/blob/main/figures/comm/ricci_differential_curvature_AAH_AIS.png" target="_blank" rel="noopener" aria-label="Open the differential Ricci curvature figure at full resolution">
-          <img loading="lazy" src="https://raw.githubusercontent.com/SecondBook5/masters_thesis/main/figures/comm/ricci_differential_curvature_AAH_AIS.png" alt="Differential Ricci curvature analysis of the AAH to AIS StageBridge context-dependent interaction geometry">
-        </a>
-        <figcaption>Differential Ricci curvature highlights where interaction geometry changes across the AAH→AIS transition. Click to open the full figure.</figcaption>
-      </figure>
-      <figure class="stagebridge-visual-card">
-        <div class="visual-card-label">Regulatory network</div>
-        <a class="stagebridge-image-link" href="https://github.com/SecondBook5/masters_thesis/blob/main/figures/fig_rcond_regulon_network.png" target="_blank" rel="noopener" aria-label="Open the context-conditioned regulon network at full resolution">
-          <img loading="lazy" src="https://raw.githubusercontent.com/SecondBook5/masters_thesis/main/figures/fig_rcond_regulon_network.png" alt="StageBridge context-conditioned regulon network showing regulatory programs associated with niche redirection">
-        </a>
-        <figcaption>Context-conditioned regulon structure links the transport field back to interpretable transcriptional programs. Click to open the full figure.</figcaption>
-      </figure>
+    <div class="atlas-grid">
+      {% include atlas-figure.html id="curvature" %}
+      {% include atlas-figure.html id="regulons" %}
     </div>
   </div>
 </section>
 
-<section class="project-story-section">
+<section class="project-story-section" id="recovery">
   <div class="shell story-grid">
     <aside class="story-rail">
       <p class="section-kicker">Model criticism</p>
@@ -120,33 +117,12 @@ og_image: /assets/images/research/stagebridge-spatial-progression.png
     <div class="story-copy">
       <p>An early context-neutral transport assumption looked acceptable in a coarse-grained latent benchmark. After projection into biologically meaningful regulatory space, prespecified Tier-2 recoverability fell to a cosine of 0.27.</p>
       <p>I treated that as a failure of the model rather than a visualization problem. Reformulating the coupling around conditional transport raised Tier-2 recovery to 0.84, but it also changed the scientific interpretation. The supported estimand is a context-conditioned transport relationship, not an individual's reconstructed causal path.</p>
-      <div class="benchmark-callout" aria-label="StageBridge recoverability benchmark">
-        <span><small>Original assumption</small><strong>0.27</strong></span>
-        <span class="benchmark-arrow">→</span>
-        <span><small>Conditional redesign</small><strong>0.84</strong></span>
-        <span class="benchmark-note">Tier-2 cosine recoverability</span>
-      </div>
+      {% include recovery_benchmark.html %}
     </div>
   </div>
 </section>
 
-<section class="stagebridge-visual-section stagebridge-result-section">
-  <div class="shell">
-    <div class="stagebridge-visual-head">
-      <div>
-        <p class="section-kicker">Biological readout</p>
-        <h2>Stable programs, not just attractive trajectories.</h2>
-      </div>
-      <p>Held-out regulatory effects are summarized as stable niche-redirected programs rather than relying on a single latent visualization.</p>
-    </div>
-    <figure class="stagebridge-showcase-figure stagebridge-result-figure">
-      <a class="stagebridge-image-link" href="https://github.com/SecondBook5/masters_thesis/blob/main/figures/fig_stable_programs_forest.png" target="_blank" rel="noopener" aria-label="Open the stable regulatory programs forest plot at full resolution">
-        <img loading="lazy" src="https://raw.githubusercontent.com/SecondBook5/masters_thesis/main/figures/fig_stable_programs_forest.png" alt="Forest plot of stable context-associated regulatory programs identified by StageBridge on the AAH to AIS transition">
-      </a>
-      <figcaption>Held-out stable regulatory programs on the AAH→AIS edge, with uncertainty carried into the biological interpretation. Click to open the full figure.</figcaption>
-    </figure>
-  </div>
-</section>
+
 
 <section class="project-story-section alt-section">
   <div class="shell story-grid">
@@ -155,7 +131,7 @@ og_image: /assets/images/research/stagebridge-spatial-progression.png
       <h2>A method should know when not to produce a trajectory.</h2>
     </aside>
     <div class="story-copy">
-      <p>In lung adenocarcinoma, StageBridge recovered structured progression under donor-held-out evaluation and negative controls. An external PanIN test did not recover stable programs, but the limited donor count does not establish that the framework is calibrated to return null results.</p>
+      <p>In lung adenocarcinoma, StageBridge recovered structured progression under donor-held-out evaluation and negative controls. The external PanIN analysis yielded no stable residual programs in four donors. A larger external series would be needed to assess how reliably the method returns a null.</p>
       <p>That negative result is important. A flexible trajectory method can almost always produce an ordering; a useful inference framework should also be able to say when the available data do not identify one reliably.</p>
       <div class="evidence-callout two-up">
         <span><small>LUAD</small><strong>Structured signal</strong></span>

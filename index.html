@@ -1,137 +1,44 @@
 ---
 layout: portfolio
 page_title: Home
-description: AJ Book is a Research Assistant at Memorial Sloan Kettering working in computational and systems biology across quantitative imaging, regulatory genomics, and multimodal human data.
-og_image: /assets/images/research/stagebridge-spatial-progression.png
+description: AJ Book studies how biological context shapes cellular and tissue behavior using mathematical models, spatial genomics, and quantitative imaging.
 ---
-
-<section class="hero">
-  <div class="shell hero-grid">
-    <div>
-      <p class="eyebrow">Computational &amp; Systems Biology</p>
-      <h1>AJ Book</h1>
-      <p class="hero-role">Research Assistant, Memorial Sloan Kettering Cancer Center</p>
-      <p class="hero-subtitle">
-        I study how biological context shapes cellular behavior: how inflammation, local tissue organization, and treatment alter regulatory states. I develop mathematical models and computational methods to investigate these questions using single-cell and spatial genomics, quantitative imaging, and clinical data.
-      </p>
-      <p class="hero-secondary">
-        Research Assistant in the <a href="https://www.mskcc.org/research-areas/research-teams/advanced-computing-and-oncology-lab/members">Advanced Computing and Oncology Laboratory</a>, with collaborative research in the <a href="https://deasylab.info/team.html">Deasy Laboratory</a> at MSK.
-      </p>
-      <p class="hero-affiliation">M.S. Bioinformatics, Johns Hopkins University (2026) · B.A. Biochemistry, Yeshiva University (2023)</p>
-      
-      <nav class="hero-links" aria-label="Research profile links">
-        <a class="button-link primary-portfolio-link" href="{{ '/research/' | relative_url }}">Research</a>
-        <a class="button-link" href="{{ '/software/' | relative_url }}">Software</a>
-        <a class="button-link" href="{{ '/cv/' | relative_url }}">CV</a>
-        <a class="button-link" href="https://scholar.google.com/citations?user=yK6YIE4AAAAJ&hl=en">Google Scholar</a>
-        <a class="button-link" href="https://github.com/SecondBook5">GitHub</a>
-        <a class="button-link" href="https://www.linkedin.com/in/aj-abraham-book/">LinkedIn</a>
-      </nav>
+<header class="editorial-hero shell">
+  <div>
+    <p class="eyebrow">AJ Book · Computational biology</p>
+    <h1>How does context <em>shape biology?</em></h1>
+    <p class="hero-summary">I develop models to study how the local niche shapes gene regulation, how inflammation remodels tissue, and what clinical images reveal about host biology.</p>
+    <p class="hero-affiliation">Research Assistant at Memorial Sloan Kettering Cancer Center</p>
+    <div class="editorial-actions">
+      <a class="primary-action" href="{{ '/research/' | relative_url }}">Explore research <span aria-hidden="true">→</span></a>
+      <a class="text-link" href="{{ '/cv/' | relative_url }}">Curriculum vitae →</a>
     </div>
-    <img class="hero-portrait" src="https://avatars.githubusercontent.com/u/42758438?v=4" alt="Portrait of AJ Book">
   </div>
-</section>
-
-
-
-<section class="section research-home-section">
-  <div class="shell">
-    <div class="section-head">
-      <div>
-        <p class="section-kicker">Current work</p>
-        <h2>Selected research</h2>
-        <p class="section-intro">Three complementary approaches to understanding cell-state changes, inflammatory tissue biology, and host phenotypes.</p>
-      </div>
-      <a class="text-link" href="{{ '/research/' | relative_url }}">Research overview →</a>
+  <figure class="hero-plate">
+    <img src="{{ '/assets/images/atlas/field.svg' | relative_url }}" width="840" height="565" alt="Trajectories from shared initial states diverge under opposing context values. Gray arrows show the zero-context field.">
+    <figcaption><span>Conceptual simulation</span><a href="{{ '/lab/#vector-field' | relative_url }}">Explore the vector field →</a></figcaption>
+  </figure>
+</header>
+{% include research-pillars.html %}
+<section class="editorial-section shell">
+  <div class="section-head">
+    <div><p class="section-kicker">Methods development</p><h2>Can the model recover a known effect?</h2></div>
+    <a class="text-link" href="{{ '/figures/' | relative_url }}">Scientific figure gallery →</a>
+  </div>
+  <div class="editorial-split">
+    <div class="benchmark-story">
+      <p>In my thesis, pairing samples by epithelial state alone recovered the direction of a simulated effect in latent space, but recovery weakened after projection into regulatory space. I revised the pairing to compare stages within similar tissue niches.</p>
+      <p>On the human lung data, held-out analysis supported a small, reproducible context residual. A matched shuffle bounded the evidence for receiver-local effects at Visium resolution.</p>
+      <a class="text-link" href="{{ '/research/stagebridge/#recovery' | relative_url }}">Read the benchmark and its limits →</a>
     </div>
-
-    <article class="research-feature research-feature-stagebridge">
-      <figure class="feature-media feature-media-stagebridge">
-        <a href="{{ '/research/stagebridge/' | relative_url }}" aria-label="Open the StageBridge research page">
-          <img src="https://raw.githubusercontent.com/SecondBook5/masters_thesis/main/figures/fig_waddington_landscape.png" alt="StageBridge regulatory landscape over premalignant epithelial states">
-        </a>
-        <figcaption>Model-supported regulatory-field geometry over observed AAH/AIS epithelial states. Click to explore StageBridge.</figcaption>
-      </figure>
-      <div class="feature-copy">
-        <p class="feature-role">Independent method development · Johns Hopkins M.S. thesis</p>
-        <h3>StageBridge / CRRT-UDE</h3>
-        <p>StageBridge examines how immune and stromal tissue context relates to regulatory progression in premalignant lung epithelium. I developed and tested a niche-conditioned transport model, including an identifiability benchmark that rejected its initial formulation.</p>
-        <p class="evidence-line">Synthetic regulatory-effect recovery: cosine similarity 0.27 → 0.84 after redesign</p>
-        <a class="text-link" href="{{ '/research/stagebridge/' | relative_url }}">Explore StageBridge →</a> · <a href="https://github.com/SecondBook5/crrt-ude">CRRT-UDE code</a>
-      </div>
-    </article>
-
-    <article class="research-feature reverse">
-      <figure class="feature-media">
-        <img src="{{ '/assets/images/research/hostbio-compmrf-posterior-map.png' | relative_url }}" alt="Thoracic CT views showing voxel-level posterior estimates of thymic tissue composition from HostBio Comp-MRF">
-        <figcaption>Voxel-level posterior mapping of thymic tissue composition from routine thoracic CT.</figcaption>
-      </figure>
-      <div class="feature-copy">
-        <p class="feature-role">Method development · MSK</p>
-        <h3>HostBio / Comp-MRF</h3>
-        <p>I developed HostBio to estimate interpretable tissue composition from routine CT despite partial-volume mixing and acquisition variability. The framework is implemented for clinical research at MSK and has been evaluated in independent lung cancer cohorts.</p>
-        <p class="evidence-line">1,078 patients · 4 NSCLC cohorts · randomized trial data</p>
-        <a class="text-link" href="{{ '/research/hostbio/' | relative_url }}">Explore HostBio →</a>
-      </div>
-    </article>
-
-
-    <article class="research-feature">
-      <figure class="feature-media">
-        <a href="{{ '/research/lymphedema/' | relative_url }}" aria-label="Open the published secondary lymphedema research page">
-          <img src="{{ '/assets/images/research/lymphedema-par2-published.png' | relative_url }}" alt="Published secondary lymphedema figure showing epidermal inflammatory remodeling and cell-specific PAR2 biology">
-        </a>
-        <figcaption>Published work on epidermal inflammatory remodeling and PAR2 biology in secondary lymphedema.</figcaption>
-      </figure>
-      <div class="feature-copy">
-        <p class="feature-role">Published collaborative research · MSK</p>
-        <h3>Secondary lymphedema</h3>
-        <p>My collaborative work spans published keratinocyte/PAR2 biology and single-cell analysis of inflammatory mast-cell states, including a manuscript conditionally accepted at <em>JCI Insight</em> pending revision.</p>
-        <p class="evidence-line">Clinical and Translational Medicine · JCI Insight (conditional acceptance) · 2026</p>
-        <a class="text-link" href="{{ '/research/lymphedema/' | relative_url }}">Explore published lymphedema work →</a>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section class="section portfolio-evidence">
-  <div class="shell">
-    <div class="section-head"><div><p class="section-kicker">Research in practice</p><h2>From plausible models to testable evidence</h2><p class="section-intro">The same principle guides my research and software: a computational result must be evaluated against the question it claims to answer.</p></div><a class="text-link" href="{{ '/figures/' | relative_url }}">Explore figures →</a></div>
     {% include recovery_benchmark.html %}
   </div>
 </section>
-<section class="section portfolio-software">
-  <div class="shell">
-    <div class="section-head"><div><p class="section-kicker">Open research software</p><h2>Tools for reproducible biology</h2><p class="section-intro">Public implementations, study-design-aware analyses, and documented validation.</p></div><a class="text-link" href="{{ '/software/' | relative_url }}">All featured software →</a></div>
-    {% include software_cards.html %}
-  </div>
-</section>
-<section class="section">
-  <div class="shell">
-    <div class="section-head">
-      <div>
-        <p class="section-kicker">Selected outputs</p>
-        <h2>Publications &amp; manuscripts</h2>
-      </div>
-      <a class="text-link" href="{{ '/publications/' | relative_url }}">Full publication record →</a>
-    </div>
-    <ul class="output-list">
-      <li class="output-item">
-        <p class="output-meta">Shared first author · manuscript under review · 2026</p>
-        <p class="output-title">CT-Derived Thymic Involution Is Associated with a Peripheral CD8+ Inhibitory-Receptor Phenotype and Inferior Survival in Unresected Locally Advanced NSCLC</p>
-      </li>
-      <li class="output-item">
-        <p class="output-meta">Journal of Thoracic Oncology · 2026</p>
-        <p class="output-title"><a href="https://doi.org/10.1016/j.jtho.2026.103949">Thymic Composition Predicts Radiation Pneumonitis in Locally Advanced NSCLC</a></p>
-      </li>
-      <li class="output-item">
-        <p class="output-meta">bioRxiv preprint · manuscript under review</p>
-        <p class="output-title"><a href="https://www.biorxiv.org/content/10.1101/2025.07.02.662373v1.full">Mechanistic Modeling and Machine Learning Identifies Optimum Radiotherapy Schedules to Prevent Treatment-Induced Metastasis</a></p>
-      </li>
-      <li class="output-item">
-        <p class="output-meta">Clinical and Translational Medicine · 2026</p>
-        <p class="output-title"><a href="https://doi.org/10.1002/ctm2.70682">Critical Role of Keratinocytes and Protease-Activated Receptor 2 in Secondary Lymphedema Development</a></p>
-      </li>
-    </ul>
-  </div>
+<section class="editorial-section shell">
+  <div class="section-head"><div><p class="section-kicker">Open research software</p><h2>Tools for reproducible inference</h2></div><a class="text-link" href="{{ '/software/' | relative_url }}">Software portfolio →</a></div>
+  <ul class="software-index">
+    {% for package in site.data.software %}
+    <li><a href="{{ '/software/' | relative_url }}#{{ package.id }}"><strong>{{ package.name }}</strong><span>{{ package.domain }}</span><span aria-hidden="true">→</span></a></li>
+    {% endfor %}
+  </ul>
 </section>

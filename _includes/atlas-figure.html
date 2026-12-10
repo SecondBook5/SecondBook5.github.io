@@ -1,0 +1,15 @@
+{% assign plate = site.data.atlas[include.id] %}
+<figure class="atlas-plate">
+  <div class="plate-image">
+    <img src="{{ plate.preview | default: plate.image | relative_url }}" alt="{{ plate.alt | escape }}" loading="lazy" decoding="async">
+  </div>
+  <figcaption>
+    <p class="section-kicker">{{ plate.kind }}</p>
+    <h3>{{ plate.title }}</h3>
+    <p>{{ plate.caption }}</p>
+    <div class="plate-links">
+      <a class="text-link" href="{{ plate.image | relative_url }}" data-expand-image data-image-title="{{ plate.title | escape }}">Enlarge <span class="visually-hidden">{{ plate.title }}</span> →</a>
+      {% if plate.source contains '://' %}<a href="{{ plate.source }}">Source →</a>{% else %}<a href="{{ plate.source | relative_url }}">Open simulation →</a>{% endif %}
+    </div>
+  </figcaption>
+</figure>
